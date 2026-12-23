@@ -26,6 +26,7 @@ class BarcodeRequest extends FormRequest
             ],
             'label' => ['required', 'string', 'max:255'],
             'ar_asset_name' => ['required', 'string', 'max:255'],
+            'marker_image' => ['nullable', 'string', 'max:255'],
             'animation_type' => ['required', 'string', 'max:100'],
             'description' => ['nullable', 'string'],
             'is_active' => ['nullable', 'boolean'],

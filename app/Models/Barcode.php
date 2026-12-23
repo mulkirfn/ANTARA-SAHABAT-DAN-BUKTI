@@ -15,6 +15,7 @@ class Barcode extends Model
         'code',
         'label',
         'ar_asset_name',
+        'marker_image',
         'animation_type',
         'description',
         'is_active',

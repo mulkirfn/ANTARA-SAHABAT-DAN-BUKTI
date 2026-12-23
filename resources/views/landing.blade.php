@@ -383,29 +383,53 @@
                         @foreach ($scene->barcodes as $barcode)
                             <div class="rounded-xl bg-[#121015] border border-[#a88b52]/30 p-3 flex flex-wrap items-center justify-between gap-3">
                                 <div class="flex items-center gap-3">
-                                    <div class="bg-[#efe3c8] px-2.5 py-1.5 rounded-md border border-[#a88b52] shrink-0" aria-hidden="true">
-                                        <div class="flex items-end gap-[2px] h-6">
-                                            <span class="w-[2px] h-6 bg-[#1b1110]"></span>
-                                            <span class="w-[1px] h-5 bg-[#1b1110]"></span>
-                                            <span class="w-[3px] h-6 bg-[#1b1110]"></span>
-                                            <span class="w-[1px] h-6 bg-[#1b1110]"></span>
-                                            <span class="w-[2px] h-4 bg-[#1b1110]"></span>
-                                            <span class="w-[3px] h-6 bg-[#1b1110]"></span>
+                                    @if ($barcode->marker_image)
+                                        <button
+                                            type="button"
+                                            data-zoom-img="{{ asset($barcode->marker_image) }}"
+                                            data-zoom-caption="Marker AR {{ $barcode->code }} — Arahkan kamera APK Unity ke gambar ini"
+                                            title="Klik untuk memperbesar marker agar mudah di-scan"
+                                            class="bg-[#efe3c8] p-1 rounded-md border border-[#a88b52] shrink-0 hover:border-[#f5e7c9] transition cursor-zoom-in"
+                                        >
+                                            <img src="{{ asset($barcode->marker_image) }}" alt="Marker {{ $barcode->code }}" class="w-12 h-12 object-cover rounded">
+                                        </button>
+                                    @else
+                                        <div class="bg-[#efe3c8] px-2.5 py-1.5 rounded-md border border-[#a88b52] shrink-0" aria-hidden="true">
+                                            <div class="flex items-end gap-[2px] h-6">
+                                                <span class="w-[2px] h-6 bg-[#1b1110]"></span>
+                                                <span class="w-[1px] h-5 bg-[#1b1110]"></span>
+                                                <span class="w-[3px] h-6 bg-[#1b1110]"></span>
+                                                <span class="w-[1px] h-6 bg-[#1b1110]"></span>
+                                                <span class="w-[2px] h-4 bg-[#1b1110]"></span>
+                                                <span class="w-[3px] h-6 bg-[#1b1110]"></span>
+                                            </div>
                                         </div>
-                                    </div>
+                                    @endif
                                     <div>
                                         <div class="text-xs font-mono font-bold text-[#f5e7c9]">{{ $barcode->code }}</div>
                                         <div class="text-xs text-[#b9ab92]">{{ $barcode->label }}</div>
                                     </div>
                                 </div>
 
-                                <button
-                                    type="button"
-                                    data-scan-code="{{ $barcode->code }}"
-                                    class="px-3 py-1.5 rounded-lg bg-[#7a1624] hover:bg-[#961c2d] text-[#f8ecd0] border border-[#c9a96e]/50 text-xs font-semibold transition cursor-pointer"
-                                >
-                                    Uji Scan API
-                                </button>
+                                <div class="flex items-center gap-2">
+                                    @if ($barcode->marker_image)
+                                        <button
+                                            type="button"
+                                            data-zoom-img="{{ asset($barcode->marker_image) }}"
+                                            data-zoom-caption="Marker AR {{ $barcode->code }} — Arahkan kamera APK Unity ke gambar ini"
+                                            class="px-2.5 py-1.5 rounded-lg bg-[#231d26] hover:bg-[#312836] text-[#e8cf94] border border-[#a88b52]/50 text-xs font-semibold transition cursor-pointer"
+                                        >
+                                            Perbesar Marker
+                                        </button>
+                                    @endif
+                                    <button
+                                        type="button"
+                                        data-scan-code="{{ $barcode->code }}"
+                                        class="px-3 py-1.5 rounded-lg bg-[#7a1624] hover:bg-[#961c2d] text-[#f8ecd0] border border-[#c9a96e]/50 text-xs font-semibold transition cursor-pointer"
+                                    >
+                                        Uji Scan API
+                                    </button>
+                                </div>
                             </div>
                         @endforeach
                     </div>

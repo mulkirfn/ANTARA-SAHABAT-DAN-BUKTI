@@ -22,6 +22,7 @@
                     <a href="{{ route('admin.barcodes.index') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('admin.barcodes.*') ? 'bg-indigo-50 text-[#6344f5] font-semibold' : 'text-slate-600 hover:bg-slate-100' }}">Barcode AR</a>
                     <a href="{{ route('admin.characters.index') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('admin.characters.*') ? 'bg-indigo-50 text-[#6344f5] font-semibold' : 'text-slate-600 hover:bg-slate-100' }}">Karakter</a>
                     <a href="{{ route('admin.faqs.index') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('admin.faqs.*') ? 'bg-indigo-50 text-[#6344f5] font-semibold' : 'text-slate-600 hover:bg-slate-100' }}">FAQ</a>
+                    <a href="{{ route('admin.reviews.index') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('admin.reviews.*') ? 'bg-indigo-50 text-[#6344f5] font-semibold' : 'text-slate-600 hover:bg-slate-100' }}">Ulasan</a>
                 </nav>
             </div>
 
@@ -42,6 +43,7 @@
             <a href="{{ route('admin.barcodes.index') }}" class="px-3 py-1.5 rounded-lg whitespace-nowrap {{ request()->routeIs('admin.barcodes.*') ? 'bg-indigo-50 text-[#6344f5]' : 'text-slate-600' }}">Barcode AR</a>
             <a href="{{ route('admin.characters.index') }}" class="px-3 py-1.5 rounded-lg whitespace-nowrap {{ request()->routeIs('admin.characters.*') ? 'bg-indigo-50 text-[#6344f5]' : 'text-slate-600' }}">Karakter</a>
             <a href="{{ route('admin.faqs.index') }}" class="px-3 py-1.5 rounded-lg whitespace-nowrap {{ request()->routeIs('admin.faqs.*') ? 'bg-indigo-50 text-[#6344f5]' : 'text-slate-600' }}">FAQ</a>
+            <a href="{{ route('admin.reviews.index') }}" class="px-3 py-1.5 rounded-lg whitespace-nowrap {{ request()->routeIs('admin.reviews.*') ? 'bg-indigo-50 text-[#6344f5]' : 'text-slate-600' }}">Ulasan</a>
         </div>
     </header>
 

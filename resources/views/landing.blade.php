@@ -18,7 +18,7 @@
                 <img src="{{ asset('assets/hehei.png') }}" alt="Pita Ornamen Novel" class="w-full h-12 sm:h-14 object-fill rounded-md shadow-xl">
                 <div class="absolute inset-0 flex items-center justify-center px-6">
                     <span class="font-display text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.2em] text-[#f5e6c3] drop-shadow">
-                        {{ $novel->genre ?? 'Thriller Misteri Sekolah & AR' }}
+                        {{ $novel->genre ?? 'Thriller Misteri Sekolah' }}
                     </span>
                 </div>
             </div>
@@ -66,16 +66,7 @@
 
         <!-- Right Interactive AR Evidence Frame -->
         <div class="lg:col-span-6">
-            <div class="relative rounded-3xl border border-dashed border-[#c9a96e]/55 bg-[#19141d]/95 backdrop-blur-md p-5 sm:p-7 shadow-2xl">
-                <div class="hidden sm:flex items-center gap-2 absolute -left-4 top-8 rounded-full bg-[#efe3c8] text-[#2a1814] border border-[#a88b52] px-3.5 py-1.5 text-xs font-bold shadow-lg z-10">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#8b1824]"></span>
-                    Korek Tengkorak
-                </div>
-                <div class="hidden sm:flex items-center gap-2 absolute -right-3 top-20 rounded-full bg-[#efe3c8] text-[#2a1814] border border-[#a88b52] px-3.5 py-1.5 text-xs font-bold shadow-lg z-10">
-                    <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
-                    CCTV Blind Spot
-                </div>
-
+            <div class="relative rounded-3xl border border-dashed border-[#c9a96e]/55 bg-[#19141d]/95 backdrop-blur-md p-5 sm:p-7 shadow-2xl hover:border-[#c9a96e]/80 transition duration-300">
                 <div class="rounded-2xl bg-[#110e14] border border-[#a88b52]/45 overflow-hidden">
                     <div class="h-56 sm:h-64 bg-[#19151e] relative flex items-center justify-center overflow-hidden">
                         <img
@@ -169,7 +160,7 @@
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         @foreach ($characters as $character)
-            <article class="bg-[#1b1720] rounded-2xl border-2 border-[#a88b52]/65 shadow-2xl overflow-hidden flex flex-col group">
+            <article class="bg-[#1b1720] rounded-2xl border-2 border-[#a88b52]/65 shadow-2xl overflow-hidden flex flex-col group hover:-translate-y-1 hover:border-[#d4af63] transition duration-300">
                 <button
                     type="button"
                     data-char-card-large="{{ asset($character->card_large_path ?? 'assets/Card_Besar_Irfan.jpeg') }}"
@@ -360,9 +351,6 @@
                 Adegan Cerita &amp; Uji Scan Barcode API
             </h2>
         </div>
-        <p class="text-sm text-[#b9ab92] max-w-md">
-            Setiap adegan di database terhubung ke barcode unik yang dapat diuji langsung melalui endpoint REST API JSON.
-        </p>
     </div>
 
     <div class="grid md:grid-cols-2 gap-6">
@@ -532,8 +520,149 @@
     </div>
 </section>
 
-<!-- 7. FAQ ACCORDION -->
-<section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+<!-- 7. ULASAN PEMBACA -->
+<section id="ulasan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="space-y-3">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-[#4a0e17] text-[#e8cf94] text-xs font-bold border border-[#c9a96e]/50">
+                Ulasan Pembaca
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#f7ebd1] tracking-tight">
+                Kata Mereka Tentang Misteri Ini
+            </h2>
+        </div>
+
+        <div class="inline-flex items-center gap-4 rounded-2xl bg-[#1b1720] border border-[#a88b52]/40 px-5 py-3.5 shadow-lg">
+            <div class="text-3xl font-display font-extrabold text-[#f5e7c9]">{{ number_format($averageRating, 1) }}</div>
+            <div>
+                <div class="text-amber-400 text-sm tracking-wider">
+                    {{ str_repeat('★', (int) round($averageRating)) }}<span class="text-[#4f4338]">{{ str_repeat('★', max(0, 5 - (int) round($averageRating))) }}</span>
+                </div>
+                <div class="text-xs text-[#b9ab92]">dari {{ $reviews->count() }} ulasan pembaca</div>
+            </div>
+        </div>
+    </div>
+
+    @if (session('review_status'))
+        <div class="mb-6 rounded-xl bg-emerald-950/70 border border-emerald-500/40 px-4 py-3 text-sm font-medium text-emerald-200">
+            {{ session('review_status') }}
+        </div>
+    @endif
+
+    <!-- Grid Kartu Ulasan -->
+    <div class="grid md:grid-cols-3 gap-6 mb-10">
+        @forelse ($reviews as $review)
+            <article class="bg-[#efe3c8] text-[#241714] rounded-2xl border-2 border-[#a88b52] p-6 shadow-xl flex flex-col justify-between gap-4 hover:-translate-y-1 transition duration-300">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="text-amber-600 text-base tracking-wider" aria-label="Rating {{ $review->rating }} dari 5">
+                            {{ str_repeat('★', $review->rating) }}<span class="text-[#c5b38c]">{{ str_repeat('★', 5 - $review->rating) }}</span>
+                        </div>
+                        <span class="text-[11px] font-bold text-[#7a1624]">{{ $review->created_at?->diffForHumans() }}</span>
+                    </div>
+                    <p class="text-sm text-[#322019] leading-relaxed italic">
+                        "{{ $review->comment }}"
+                    </p>
+                </div>
+
+                <div class="pt-3 border-t border-[#a88b52]/40 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-[#7a1624] border border-[#c9a96e] text-[#f8ecd0] font-display font-bold text-sm flex items-center justify-center shrink-0">
+                        {{ strtoupper(substr($review->reviewer_name, 0, 1)) }}
+                    </div>
+                    <div>
+                        <div class="text-sm font-extrabold text-[#1e1210]">{{ $review->reviewer_name }}</div>
+                        <div class="text-xs font-semibold text-[#7a1624]">{{ $review->reviewer_role ?? 'Pembaca Novel AR' }}</div>
+                    </div>
+                </div>
+            </article>
+        @empty
+            <div class="md:col-span-3 bg-[#1b1720] rounded-2xl p-8 text-center text-[#b9ab92] border border-[#a88b52]/30">
+                Belum ada ulasan. Jadilah pembaca pertama yang menulis ulasan!
+            </div>
+        @endforelse
+    </div>
+
+    <!-- Form Tambah Ulasan Pembaca -->
+    <div class="bg-[#1b1720] rounded-2xl border border-[#a88b52]/40 p-6 sm:p-8 shadow-xl max-w-3xl mx-auto">
+        <div class="mb-5">
+            <h3 class="font-display text-xl font-extrabold text-[#f7ebd1]">Tulis Ulasan Anda</h3>
+            <p class="text-xs sm:text-sm text-[#b9ab92] mt-1">Bagikan kesan setelah membaca alur misteri atau mencoba fitur AR kami.</p>
+        </div>
+
+        @if ($errors->any())
+            <div class="mb-4 rounded-xl bg-rose-950/70 border border-rose-500/40 p-3.5 text-xs text-rose-200">
+                <ul class="list-disc list-inside space-y-0.5">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form method="POST" action="{{ route('reviews.store') }}" class="space-y-4">
+            @csrf
+            <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="reviewer_name" class="block text-xs font-bold text-[#e5d5b3] mb-1.5">Nama Anda</label>
+                    <input
+                        id="reviewer_name"
+                        name="reviewer_name"
+                        type="text"
+                        value="{{ old('reviewer_name') }}"
+                        required
+                        placeholder="Contoh: Dinda Maharani"
+                        class="w-full rounded-xl bg-[#110f14] border border-[#a88b52]/40 px-4 py-2.5 text-sm text-[#f7ebd1] placeholder-[#786c57] focus:border-[#c9a96e] outline-none"
+                    >
+                </div>
+                <div>
+                    <label for="reviewer_role" class="block text-xs font-bold text-[#e5d5b3] mb-1.5">Peran / Keterangan (Opsional)</label>
+                    <input
+                        id="reviewer_role"
+                        name="reviewer_role"
+                        type="text"
+                        value="{{ old('reviewer_role') }}"
+                        placeholder="Contoh: Pembaca Beta"
+                        class="w-full rounded-xl bg-[#110f14] border border-[#a88b52]/40 px-4 py-2.5 text-sm text-[#f7ebd1] placeholder-[#786c57] focus:border-[#c9a96e] outline-none"
+                    >
+                </div>
+            </div>
+
+            <div>
+                <span class="block text-xs font-bold text-[#e5d5b3] mb-1.5">Pilih Rating</span>
+                <input type="hidden" id="review-rating-input" name="rating" value="{{ old('rating', 5) }}">
+                <div class="flex items-center gap-1.5" role="group" aria-label="Pilih rating bintang">
+                    @for ($star = 1; $star <= 5; $star++)
+                        <button
+                            type="button"
+                            data-rating-value="{{ $star }}"
+                            class="text-2xl text-amber-400 hover:scale-110 transition cursor-pointer"
+                            aria-label="{{ $star }} bintang"
+                        >★</button>
+                    @endfor
+                </div>
+            </div>
+
+            <div>
+                <label for="review_comment" class="block text-xs font-bold text-[#e5d5b3] mb-1.5">Komentar Ulasan</label>
+                <textarea
+                    id="review_comment"
+                    name="comment"
+                    rows="3"
+                    required
+                    placeholder="Tulis pendapat Anda tentang cerita, tokoh, atau animasi AR..."
+                    class="w-full rounded-xl bg-[#110f14] border border-[#a88b52]/40 px-4 py-2.5 text-sm text-[#f7ebd1] placeholder-[#786c57] focus:border-[#c9a96e] outline-none"
+                >{{ old('comment') }}</textarea>
+            </div>
+
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#7a1624] hover:bg-[#961c2d] text-[#f8ecd0] border border-[#c9a96e]/65 font-bold text-sm shadow-lg transition cursor-pointer">
+                Kirim Ulasan
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- 8. FAQ ACCORDION -->
+<section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 lg:pb-20">
     <div class="text-center mb-10">
         <span class="inline-block px-3.5 py-1 rounded-full bg-[#4a0e17] text-[#e8cf94] text-xs font-bold border border-[#c9a96e]/40 mb-3">
             Pertanyaan Umum

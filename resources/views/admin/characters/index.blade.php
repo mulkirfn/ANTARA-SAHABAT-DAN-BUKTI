@@ -19,6 +19,7 @@
             <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
                 <tr>
                     <th class="px-5 py-3.5">Urutan</th>
+                    <th class="px-5 py-3.5">Foto</th>
                     <th class="px-5 py-3.5">Nama &amp; Peran</th>
                     <th class="px-5 py-3.5">Sifat / Badge</th>
                     <th class="px-5 py-3.5">Warna</th>
@@ -29,6 +30,13 @@
                 @forelse ($characters as $character)
                     <tr class="hover:bg-slate-50/70">
                         <td class="px-5 py-4 font-bold text-slate-500">#{{ $character->sort_order }}</td>
+                        <td class="px-5 py-4">
+                            @if ($character->card_small_path)
+                                <img src="{{ asset($character->card_small_path) }}" alt="{{ $character->name }}" class="w-11 h-14 object-cover rounded-lg border border-slate-200 shadow-xs">
+                            @else
+                                <div class="w-11 h-14 rounded-lg bg-slate-100 border border-dashed border-slate-300 flex items-center justify-center text-[10px] text-slate-400">No img</div>
+                            @endif
+                        </td>
                         <td class="px-5 py-4">
                             <div class="font-bold text-slate-900">{{ $character->name }}</div>
                             <div class="text-xs text-[#6344f5] font-semibold">{{ $character->role }}</div>
@@ -46,7 +54,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="px-5 py-8 text-center text-slate-500">Belum ada data karakter.</td>
+                        <td colspan="6" class="px-5 py-8 text-center text-slate-500">Belum ada data karakter.</td>
                     </tr>
                 @endforelse
             </tbody>

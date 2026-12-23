@@ -6,6 +6,7 @@ use App\Models\Barcode;
 use App\Models\Character;
 use App\Models\Faq;
 use App\Models\Novel;
+use App\Models\Review;
 use App\Models\Scene;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -244,6 +245,34 @@ class DatabaseSeeder extends Seeder
             Faq::updateOrCreate(
                 ['novel_id' => $novel->id, 'question' => $faqData['question']],
                 array_merge($faqData, ['is_active' => true])
+            );
+        }
+
+        $reviews = [
+            [
+                'reviewer_name' => 'Rizky Aditya',
+                'reviewer_role' => 'Pembaca Beta',
+                'rating' => 5,
+                'comment' => 'Konsep novel misteri ditambah scan AR di setiap adegan benar-benar bikin merinding. Waktu cek denah blind spot CCTV bareng cerita, rasanya ikut menyelidiki langsung.',
+            ],
+            [
+                'reviewer_name' => 'Nabila Putri',
+                'reviewer_role' => 'Mahasiswa Multimedia',
+                'rating' => 5,
+                'comment' => 'Karakter Pak Bambang paling ikonik! Ilustrasi kartu profilnya keren banget dan bukti chat alibi Fudo bikin terus menebak siapa pelaku aslinya.',
+            ],
+            [
+                'reviewer_name' => 'Bagas Pratama',
+                'reviewer_role' => 'Penguji Prototipe',
+                'rating' => 4,
+                'comment' => 'Integrasi web Laravel dengan data barcode API sangat membantu saat demonstrasi. Alur prolog sampai adegan Gudang Olahraga rapi dan bikin penasaran.',
+            ],
+        ];
+
+        foreach ($reviews as $reviewData) {
+            Review::updateOrCreate(
+                ['novel_id' => $novel->id, 'reviewer_name' => $reviewData['reviewer_name']],
+                array_merge($reviewData, ['is_published' => true])
             );
         }
     }

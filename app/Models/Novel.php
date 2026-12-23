@@ -47,6 +47,11 @@ class Novel extends Model
         return $this->hasMany(Faq::class)->orderBy('sort_order');
     }
 
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class)->latest();
+    }
+
     public function barcodes(): HasManyThrough
     {
         return $this->hasManyThrough(Barcode::class, Scene::class);

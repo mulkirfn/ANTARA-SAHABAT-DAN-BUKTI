@@ -9,7 +9,7 @@ class NovelApiController extends ApiController
 {
     public function show(): JsonResponse
     {
-        $novel = Novel::with(['scenes.barcodes', 'characters', 'faqs'])->first();
+        $novel = Novel::with(['scenes.barcodes', 'characters', 'faqs', 'reviews'])->first();
 
         if (! $novel) {
             return $this->error('Data novel belum tersedia.', 404);

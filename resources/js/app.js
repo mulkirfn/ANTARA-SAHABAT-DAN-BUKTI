@@ -193,4 +193,50 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // Interactive Star Rating Picker in Review Form
+    const ratingStars = document.querySelectorAll('[data-rating-value]');
+    const ratingInput = document.getElementById('review-rating-input');
+    if (ratingStars.length && ratingInput) {
+        const paintStars = (value) => {
+            ratingStars.forEach((star) => {
+                const starVal = Number(star.getAttribute('data-rating-value'));
+                if (starVal <= value) {
+                    star.classList.add('text-amber-400');
+                    star.classList.remove('text-[#4f4338]');
+                } else {
+                    star.classList.remove('text-amber-400');
+                    star.classList.add('text-[#4f4338]');
+                }
+            });
+        };
+
+        paintStars(Number(ratingInput.value || 5));
+
+        ratingStars.forEach((star) => {
+            star.addEventListener('click', () => {
+                const value = Number(star.getAttribute('data-rating-value'));
+                ratingInput.value = String(value);
+                paintStars(value);
+            });
+        });
+    }
+
+    // Floating Back to Top Button
+    const backToTopBtn = document.getElementById('back-to-top');
+    if (backToTopBtn) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 420) {
+                backToTopBtn.classList.remove('hidden');
+                backToTopBtn.classList.add('flex');
+            } else {
+                backToTopBtn.classList.add('hidden');
+                backToTopBtn.classList.remove('flex');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
 });

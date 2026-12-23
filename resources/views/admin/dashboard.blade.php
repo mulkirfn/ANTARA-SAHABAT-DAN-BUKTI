@@ -16,7 +16,7 @@
     </div>
 
     <!-- Stats Grid -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
         <a href="{{ route('admin.scenes.index') }}" class="bg-white rounded-2xl p-5 border border-slate-200 hover:border-indigo-300 transition">
             <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Adegan</div>
             <div class="text-3xl font-extrabold text-slate-900 mt-2">{{ $stats['scenes'] }}</div>
@@ -36,6 +36,11 @@
             <div class="text-xs font-bold uppercase tracking-wider text-slate-400">FAQ</div>
             <div class="text-3xl font-extrabold text-slate-900 mt-2">{{ $stats['faqs'] }}</div>
             <div class="text-xs font-semibold text-[#6344f5] mt-2">Kelola FAQ &rarr;</div>
+        </a>
+        <a href="{{ route('admin.reviews.index') }}" class="bg-white rounded-2xl p-5 border border-slate-200 hover:border-indigo-300 transition">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Ulasan</div>
+            <div class="text-3xl font-extrabold text-slate-900 mt-2">{{ $stats['reviews'] }}</div>
+            <div class="text-xs font-semibold text-[#6344f5] mt-2">Kelola Ulasan &rarr;</div>
         </a>
     </div>
 
@@ -113,6 +118,7 @@
                     <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><span class="text-emerald-700 font-bold">GET</span> /api/barcodes/scan/{code}</div>
                     <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><span class="text-emerald-700 font-bold">GET/POST</span> /api/characters</div>
                     <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><span class="text-emerald-700 font-bold">GET/POST</span> /api/faqs</div>
+                    <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><span class="text-emerald-700 font-bold">GET/POST</span> /api/reviews</div>
                 </div>
             </div>
 

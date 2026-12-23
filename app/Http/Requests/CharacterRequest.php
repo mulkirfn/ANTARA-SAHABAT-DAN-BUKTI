@@ -22,6 +22,8 @@ class CharacterRequest extends FormRequest
             'accent_color' => ['required', 'in:indigo,amber,emerald,rose,violet,sky'],
             'card_small_path' => ['nullable', 'string', 'max:255'],
             'card_large_path' => ['nullable', 'string', 'max:255'],
+            'card_small_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'card_large_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'sort_order' => ['nullable', 'integer', 'min:1'],
         ];
     }

@@ -29,7 +29,9 @@ class NovelAppTest extends TestCase
             ->assertSee('Irfan')
             ->assertSee('assets/Gudangg.jpeg')
             ->assertSee('assets/denah.jpeg')
-            ->assertSee('assets/Card_Kecil_Irfan.jpeg');
+            ->assertSee('assets/Card_Kecil_Irfan.jpeg')
+            ->assertSee('Ulasan Pembaca')
+            ->assertSee('Rizky Aditya');
 
         $this->get('/guidebook')
             ->assertOk()
@@ -159,5 +161,38 @@ class NovelAppTest extends TestCase
         $this->assertTrue($novel->barcodes->isNotEmpty());
         $this->assertTrue($scene->barcodes->isNotEmpty());
         $this->assertNotNull($barcode->scene);
+        $this->assertTrue($novel->reviews->isNotEmpty());
+    }
+
+    public function test_public_review_submission_and_review_api_work(): void
+    {
+        $this->post('/ulasan', [
+            'reviewer_name' => 'Dinda Maharani',
+            'reviewer_role' => 'Pembaca',
+            'rating' => 5,
+            'comment' => 'Twist sahabat jadi pembunuh benar-benar keren!',
+        ])->assertRedirect(route('landing') . '#ulasan');
+
+        $this->assertDatabaseHas('reviews', ['reviewer_name' => 'Dinda Maharani']);
+
+        $this->getJson('/api/reviews')
+            ->assertOk()
+            ->assertJsonPath('status', 'success');
+
+        $this->postJson('/api/reviews', [
+            'reviewer_name' => 'A',
+            'rating' => 9,
+        ])->assertStatus(422)->assertJsonValidationErrors(['rating', 'comment']);
+    }
+
+    public function test_admin_character_form_has_image_selector(): void
+    {
+        $user = User::where('email', 'admin@antarasahabat.test')->firstOrFail();
+
+        $this->actingAs($user)
+            ->get('/admin/characters/create')
+            ->assertOk()
+            ->assertSee('Pilih atau Ganti Foto Karakter')
+            ->assertSee('Card_Kecil_Irfan.jpeg');
     }
 }

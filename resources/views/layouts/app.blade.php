@@ -24,6 +24,7 @@
                 <a href="{{ route('landing') }}#adegan" class="hover:text-[#e8cf94] transition">Adegan &amp; Barcode</a>
                 <a href="{{ route('landing') }}#karakter" class="hover:text-[#e8cf94] transition">Karakter</a>
                 <a href="{{ route('landing') }}#aplikasi-ar" class="hover:text-[#e8cf94] transition">Aplikasi AR</a>
+                <a href="{{ route('landing') }}#ulasan" class="hover:text-[#e8cf94] transition">Ulasan</a>
                 <a href="{{ route('landing') }}#faq" class="hover:text-[#e8cf94] transition">FAQ</a>
             </nav>
 
@@ -56,6 +57,7 @@
             <a href="{{ route('landing') }}#adegan" class="block py-1.5 hover:text-[#e8cf94]">Adegan &amp; Barcode</a>
             <a href="{{ route('landing') }}#karakter" class="block py-1.5 hover:text-[#e8cf94]">Karakter</a>
             <a href="{{ route('landing') }}#aplikasi-ar" class="block py-1.5 hover:text-[#e8cf94]">Aplikasi AR</a>
+            <a href="{{ route('landing') }}#ulasan" class="block py-1.5 hover:text-[#e8cf94]">Ulasan</a>
             <a href="{{ route('landing') }}#faq" class="block py-1.5 hover:text-[#e8cf94]">FAQ</a>
             <div class="pt-2 flex gap-2">
                 <a href="{{ route('guidebook') }}" class="flex-1 text-center px-4 py-2 rounded-lg bg-[#7a1624] text-[#f8ecd0] border border-[#c9a96e]/50 font-semibold">Guidebook</a>
@@ -87,5 +89,17 @@
             </div>
         </div>
     </footer>
+
+    <!-- Floating Back to Top Button -->
+    <button
+        id="back-to-top"
+        type="button"
+        aria-label="Kembali ke atas"
+        class="hidden fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-[#7a1624] hover:bg-[#961c2d] text-[#f8ecd0] border border-[#c9a96e]/70 shadow-xl items-center justify-center transition cursor-pointer"
+    >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 15l7-7 7 7" />
+        </svg>
+    </button>
 </body>
 </html>

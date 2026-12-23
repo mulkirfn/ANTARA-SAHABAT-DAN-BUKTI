@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\BarcodeApiController;
 use App\Http\Controllers\Api\CharacterApiController;
 use App\Http\Controllers\Api\FaqApiController;
 use App\Http\Controllers\Api\NovelApiController;
+use App\Http\Controllers\Api\ReviewApiController;
 use App\Http\Controllers\Api\SceneApiController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,3 +22,4 @@ Route::apiResource('scenes', SceneApiController::class);
 Route::apiResource('barcodes', BarcodeApiController::class);
 Route::apiResource('characters', CharacterApiController::class);
 Route::apiResource('faqs', FaqApiController::class);
+Route::apiResource('reviews', ReviewApiController::class);

@@ -263,7 +263,7 @@
                 camera-controls
                 shadow-intensity="1"
                 exposure="1.05"
-                loading="lazy"
+                loading="eager"
                 style="width: 100%; height: 460px; background: transparent;"
             ></model-viewer>
         </div>

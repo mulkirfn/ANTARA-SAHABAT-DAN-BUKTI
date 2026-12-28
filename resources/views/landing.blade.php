@@ -2,6 +2,10 @@
 
 @section('title', ($novel->title ?? 'Antara Sahabat dan Bukti') . ' — Novel Thriller Misteri Berbasis AR')
 
+@push('head')
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+@endpush
+
 @section('content')
 <!-- 1. HERO SECTION — TKP GUDANG OLAHRAGA & PRATINJAU BUKTI AR -->
 <section class="relative overflow-hidden border-b border-[#a88b52]/35 bg-[#121015]">
@@ -202,6 +206,114 @@
                 </div>
             </article>
         @endforeach
+    </div>
+
+    <!-- Pratinjau 3D Interaktif Karakter Utama (Irfan, Fudo, Galing) -->
+    @php
+        $models3d = [
+            [
+                'key' => 'irfan',
+                'name' => 'Irfan',
+                'role' => 'Tokoh Utama • Penyelidik',
+                'desc' => 'Model 3D interaktif Irfan. Seret untuk memutar 360° dan perbesar untuk melihat detail karakter yang tampil di AR.',
+                'src' => asset('assets/models/irfan.glb'),
+                'poster' => asset('assets/Card_Kecil_Irfan.jpeg'),
+                'dot' => 'bg-rose-500',
+            ],
+            [
+                'key' => 'fudo',
+                'name' => 'Fudo',
+                'role' => 'Tokoh Utama • Analis',
+                'desc' => 'Model 3D interaktif Fudo dalam pose menyapa. Putar sudut pandang 360° langsung dari browser.',
+                'src' => asset('assets/models/fudo.glb'),
+                'poster' => asset('assets/Card_Kecil_Fudo.jpeg'),
+                'dot' => 'bg-amber-400',
+            ],
+            [
+                'key' => 'galing',
+                'name' => 'Galing',
+                'role' => 'Tokoh Utama • Sahabat Loyal',
+                'desc' => 'Model 3D interaktif Galing. Jelajahi tampilan 3D karakter utama yang terhubung dengan buku AR.',
+                'src' => asset('assets/models/galing.glb'),
+                'poster' => asset('assets/Card_Kecil_Galing.jpeg'),
+                'dot' => 'bg-sky-400',
+            ],
+        ];
+        $initialModel = $models3d[0];
+    @endphp
+
+    <div class="mt-12 rounded-3xl border-2 border-[#a88b52]/65 bg-[#1b1720] shadow-2xl overflow-hidden grid lg:grid-cols-12">
+        <!-- 3D Stage -->
+        <div class="lg:col-span-8 relative bg-[radial-gradient(circle_at_center,_#5a121e_0%,_#1e1218_55%,_#110e14_100%)] min-h-[380px] sm:min-h-[460px] flex items-center justify-center">
+            <span class="absolute top-4 left-4 z-10 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 border border-[#c9a96e]/50 text-[11px] font-bold uppercase tracking-wider text-[#f3e3bf]">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Mode 3D Interaktif
+            </span>
+            <span class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 px-3.5 py-1 rounded-full bg-black/60 border border-[#a88b52]/40 text-[11px] font-medium text-[#dfd2b7] whitespace-nowrap">
+                Seret untuk putar 360° • Scroll / cubit untuk zoom
+            </span>
+
+            <model-viewer
+                id="character-3d-viewer"
+                src="{{ $initialModel['src'] }}"
+                poster="{{ $initialModel['poster'] }}"
+                alt="Model 3D {{ $initialModel['name'] }}"
+                auto-rotate
+                rotation-per-second="18deg"
+                camera-controls
+                shadow-intensity="1"
+                exposure="1.05"
+                loading="lazy"
+                style="width: 100%; height: 460px; background: transparent;"
+            ></model-viewer>
+        </div>
+
+        <!-- Character 3D Controls -->
+        <div class="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between gap-6 border-t lg:border-t-0 lg:border-l border-[#a88b52]/35 bg-[#16121a]">
+            <div class="space-y-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#4a0e17] text-[#e8cf94] text-[11px] font-bold border border-[#c9a96e]/40">
+                    Pratinjau 3D Karakter Utama
+                </span>
+                <h3 id="model-3d-name" class="font-display text-2xl sm:text-3xl font-extrabold text-[#f7ebd1]">
+                    {{ $initialModel['name'] }}
+                </h3>
+                <p id="model-3d-role" class="text-xs font-bold uppercase tracking-wider text-[#d94656]">
+                    {{ $initialModel['role'] }}
+                </p>
+                <p id="model-3d-desc" class="text-sm text-[#cbbda4] leading-relaxed">
+                    {{ $initialModel['desc'] }}
+                </p>
+            </div>
+
+            <div class="space-y-2.5">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#c9a96e]">
+                    Pilih Karakter 3D
+                </div>
+                <div class="grid gap-2">
+                    @foreach ($models3d as $index => $m)
+                        <button
+                            type="button"
+                            data-model-tab
+                            data-model-src="{{ $m['src'] }}"
+                            data-model-poster="{{ $m['poster'] }}"
+                            data-model-name="{{ $m['name'] }}"
+                            data-model-role="{{ $m['role'] }}"
+                            data-model-desc="{{ $m['desc'] }}"
+                            class="w-full px-4 py-3 rounded-xl border border-[#a88b52]/45 flex items-center justify-between gap-3 text-left transition cursor-pointer {{ $index === 0 ? 'bg-[#7a1624] text-[#f6ead0] ring-2 ring-[#d4af63] shadow-lg' : 'bg-[#1b171f] hover:bg-[#2a212b] text-[#e8d9b8]' }}"
+                        >
+                            <span class="flex items-center gap-3">
+                                <span class="w-2.5 h-2.5 rounded-full shrink-0 {{ $m['dot'] }}"></span>
+                                <span>
+                                    <span class="block text-sm font-bold leading-tight">{{ $m['name'] }}</span>
+                                    <span class="block text-[11px] opacity-80">{{ $m['role'] }}</span>
+                                </span>
+                            </span>
+                            <span class="text-xs font-mono opacity-80">3D</span>
+                        </button>
+                    @endforeach
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 

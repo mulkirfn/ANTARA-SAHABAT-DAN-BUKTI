@@ -239,4 +239,31 @@ document.addEventListener('DOMContentLoaded', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
+
+    // 3D Character Model Viewer Switcher
+    const modelTabs = document.querySelectorAll('[data-model-tab]');
+    const modelViewer = document.getElementById('character-3d-viewer');
+    const modelName = document.getElementById('model-3d-name');
+    const modelRole = document.getElementById('model-3d-role');
+    const modelDesc = document.getElementById('model-3d-desc');
+
+    if (modelTabs.length && modelViewer && modelName && modelRole && modelDesc) {
+        modelTabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                modelTabs.forEach((btn) => {
+                    btn.classList.remove('bg-[#7a1624]', 'text-[#f6ead0]', 'ring-2', 'ring-[#d4af63]', 'shadow-lg');
+                    btn.classList.add('bg-[#1b171f]', 'text-[#e8d9b8]');
+                });
+                tab.classList.remove('bg-[#1b171f]', 'text-[#e8d9b8]');
+                tab.classList.add('bg-[#7a1624]', 'text-[#f6ead0]', 'ring-2', 'ring-[#d4af63]', 'shadow-lg');
+
+                modelViewer.setAttribute('poster', tab.dataset.modelPoster || '');
+                modelViewer.setAttribute('src', tab.dataset.modelSrc || '');
+                modelViewer.setAttribute('alt', `Model 3D ${tab.dataset.modelName || ''}`);
+                modelName.textContent = tab.dataset.modelName || '';
+                modelRole.textContent = tab.dataset.modelRole || '';
+                modelDesc.textContent = tab.dataset.modelDesc || '';
+            });
+        });
+    }
 });
